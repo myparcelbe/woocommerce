@@ -98,7 +98,11 @@ gulp.task('zip', () => gulp.src([
   'woocommerce-myparcel.php',
   'wpm-config.json',
   'composer.json',
-], {base: '.'})
+], {
+  base: '.',
+  // Read raw bytes, so binary files stay intact.
+  encoding: false,
+})
   .pipe(zip('woocommerce-myparcelbe.zip'))
   .pipe(gulp.dest('./')));
 
