@@ -79,8 +79,6 @@ gulp.task('copy', () => gulp.src([
   'src/img/**/*.*',
 ], {
   base: 'src',
-  // gulp 5 reads files as UTF-8 by default. Read raw bytes, so images stay intact.
-  encoding: false,
 })
   .pipe(gulp.dest('assets')));
 
@@ -100,8 +98,11 @@ gulp.task('zip', () => gulp.src([
   'woocommerce-myparcel.php',
   'wpm-config.json',
   'composer.json',
-  // gulp 5 reads files as UTF-8 by default. Read raw bytes, so the .png and .mo files stay intact.
-], {base: '.', encoding: false})
+], {
+  base: '.',
+  // Read raw bytes, so binary files stay intact.
+  encoding: false,
+})
   .pipe(zip('woocommerce-myparcelbe.zip'))
   .pipe(gulp.dest('./')));
 
