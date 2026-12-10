@@ -38,7 +38,6 @@
     "gulp-po-sync": "^0.1.0",
     "gulp-postcss": "^9.0.0",
     "gulp-sass": "^5.1.0",
-    "gulp-sourcemaps": "^3.0.0",
     "gulp-tap": "^2.0.0",
     "gulp-uglify": "^3.0.2",
     "gulp-wp-pot": "^2.5.0",
