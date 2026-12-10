@@ -6,7 +6,6 @@ const gulp = require('gulp');
 const gulpPoSync = require('gulp-po-sync');
 const postcss = require('gulp-postcss');
 const sass = require('gulp-sass')(require('sass'));
-const sourcemaps = require('gulp-sourcemaps');
 const tap = require('gulp-tap');
 const uglify = require('gulp-uglify');
 const wpPot = require('gulp-wp-pot');
@@ -55,9 +54,7 @@ gulp.task('build:js', () => gulp.src('src/js/**/*.js', {read: false})
       .bundle();
   }))
   .pipe(buffer())
-  .pipe(sourcemaps.init())
   .pipe(uglify())
-  .pipe(sourcemaps.write('./source-maps'))
   .pipe(gulp.dest('assets/js')));
 
 /**
