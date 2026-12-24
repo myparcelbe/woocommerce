@@ -1,4 +1,3 @@
-/* eslint-disable prefer-object-spread */
 /**
  * @property {Object} wcmpbe
  * @property {
@@ -35,7 +34,6 @@ const DIALOG_HEIGHT = 380;
 const DIALOG_WIDTH = 720;
 const RECURSIVE_DEPTH_LIMIT = 20;
 
-/* eslint-disable-next-line max-lines-per-function */
 jQuery(($) => {
   /**
    * @type {Boolean}
@@ -321,7 +319,6 @@ jQuery(($) => {
         const input = document.querySelector(inputSelector);
 
         if (!input) {
-          // eslint-disable-next-line no-console
           console.error(`Element ${inputSelector} not found.`);
           return;
         }

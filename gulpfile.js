@@ -24,7 +24,6 @@ const PHP_FILES = ['*.php', 'migration/**/*.php', 'templates/**/*.php', 'include
  * @param {String} stderr
  */
 function execCallback(callback, err, stdout, stderr) {
-  /* eslint-disable no-console */
   if (stdout) {
     console.log(stdout);
   }
@@ -32,7 +31,6 @@ function execCallback(callback, err, stdout, stderr) {
   if (stderr) {
     console.warn(stderr);
   }
-  /* eslint-enable no-console */
   if (typeof callback === 'function') {
     callback(err);
   }

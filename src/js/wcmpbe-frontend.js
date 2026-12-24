@@ -24,9 +24,7 @@
  * @property {String} MyParcelDeliveryOptions.hiddenInputName
  * @see \wcmpbe_checkout::inject_delivery_options_variables
  */
-/* eslint-disable-next-line max-lines-per-function */
 jQuery(($) => {
-  // eslint-disable-next-line no-var
   var MyParcelFrontend = {
     /**
      * Whether the delivery options are currently shown or not. Defaults to true and can be set to false depending on
@@ -231,7 +229,6 @@ jQuery(($) => {
       const field = document.querySelector(selector);
 
       if (!field) {
-        // eslint-disable-next-line no-console
         console.warn(`Field ${selector} not found.`);
       }
 

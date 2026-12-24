@@ -47,7 +47,6 @@ function mergeCsvTranslations() {
 
     const outputPath = path.join(__dirname, `exported-translations-${createTimestamp()}.csv`);
 
-    // eslint-disable-next-line no-console
     console.log('Creating', outputPath);
     fs.writeFileSync(outputPath, newCsv);
   });
