@@ -25,12 +25,12 @@ const baseObject = {
 /**
  * Splits a given csv file with multiple languages to one .po and .mo file for each language.
  *
- * @param {Buffer} data
+ * @param {String} data
  */
 function createGettextFiles(data) {
   const translationObject = {...baseObject};
 
-  const json = Papa.parse(data.toString());
+  const json = Papa.parse(data);
   const [keys, ...strings] = json.data;
   const [, ...languageKeys] = keys;
 
