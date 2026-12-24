@@ -1,5 +1,4 @@
 const {createGettextFiles} = require('./createGettextFiles');
-const download = require('download');
 
 /**
  * Downloads translations from Google Sheets and run createGettextFiles with the received data.
@@ -10,11 +9,16 @@ async function downloadTranslations() {
   const documentId = '1WSx25YNJRyOZpkuJZLLY6hrNufe25SJaGH4dgX_og4I';
   const sheetId = '1837968392';
 
-  const data = await download(
+  const response = await fetch(
     `https://docs.google.com/spreadsheets/d/${documentId}/gviz/tq?tqx=out:csv&gid=${sheetId}`,
   );
 
-  createGettextFiles(data);
+  // fetch does not reject on an HTTP error, and an error page would end up in the .po files.
+  if (!response.ok) {
+    throw new Error(`Could not download translations: ${response.status} ${response.statusText}`);
+  }
+
+  createGettextFiles(await response.text());
 }
 
 module.exports = {downloadTranslations};
